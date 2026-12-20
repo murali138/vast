@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DrivePool — Interlinked Multi-Gmail Drive Storage</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">DrivePool</div>
+          <div class="brand-sub" id="sidebarPoolEq">0 Accounts Linked</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="btnOpenUpload">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload to Pool
+      </button>
+
+      <nav class="nav-group">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" data-view="files" data-category="all" data-starred="0">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          All Pooled Files
+          <span class="nav-count" id="countAll">0</span>
+        </button>
+        <button class="nav-item" data-view="files" data-category="all" data-starred="1">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Starred
+        </button>
+        <button class="nav-item" data-view="files" data-category="split" data-starred="0">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+          Split Files
+          <span class="nav-count" id="countSplit">0</span>
+        </button>
+        <button class="nav-item" data-view="activity">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Activity Log
+        </button>
+      </nav>
+
+      <nav class="nav-group">
+        <div class="nav-label">Categories</div>
+        <button class="nav-item nav-compact" data-view="files" data-category="documents" data-starred="0">Documents</button>
+        <button class="nav-item nav-compact" data-view="files" data-category="images" data-starred="0">Images</button>
+        <button class="nav-item nav-compact" data-view="files" data-category="videos" data-starred="0">Videos</button>
+        <button class="nav-item nav-compact" data-view="files" data-category="audio" data-starred="0">Audio</button>
+        <button class="nav-item nav-compact" data-view="files" data-category="archives" data-starred="0">Archives</button>
+      </nav>
+
+      <div class="nav-group accounts-nav">
+        <div class="nav-label-row">
+          <span class="nav-label">Linked Gmail Drives</span>
+          <button class="icon-btn-tiny" id="btnSidebarAddAcct" title="Connect Gmail account">+</button>
+        </div>
+        <div id="sidebarAccountsList" class="sidebar-accounts"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-block" id="btnOpenSettings">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          OAuth &amp; Routing Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="btnMobileMenu" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="searchInput" placeholder="Search files across all linked Gmail drives..." />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="demo-badge hidden" id="demoBadge">Demo Sandbox</span>
+          <button class="btn btn-secondary btn-sm" id="btnSyncAll" title="Refresh quotas & files for all accounts">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Sync All
+          </button>
+          <button class="btn btn-primary btn-sm" id="btnConnectTop">+ Connect Gmail</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Empty Welcome State -->
+        <section class="empty-hero hidden" id="emptyHero">
+          <div class="empty-hero-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </div>
+          <h1>Combine Multiple Google Drive Accounts Into One Pool</h1>
+          <p>
+            Link 2 or more Gmail IDs to view their combined free storage in one dashboard
+            (<strong>15 GB + 15 GB = 30 GB</strong>, or add more for <strong>45 GB+</strong>).
+            Uploads automatically route to whichever account has free space — or split large files across accounts.
+          </p>
+          <div class="empty-hero-eq">
+            <div class="eq-pill"><span class="dot" style="background:#4F46E5"></span> Gmail 1: <strong>15 GB</strong></div>
+            <span class="eq-op">+</span>
+            <div class="eq-pill"><span class="dot" style="background:#0D9488"></span> Gmail 2: <strong>15 GB</strong></div>
+            <span class="eq-op">=</span>
+            <div class="eq-pill eq-total">Unified Pool: <strong>30 GB</strong></div>
+          </div>
+          <div class="empty-hero-actions">
+            <button class="btn btn-primary" id="btnHeroConnect">Connect Real Gmail Account</button>
+            <button class="btn btn-secondary" id="btnHeroDemo">Try Demo (2 × 15 GB = 30 GB)</button>
+            <button class="btn btn-ghost" id="btnHeroSetup">Google OAuth Setup Guide</button>
+          </div>
+        </section>
+
+        <!-- Pooled Storage Hero Card -->
+        <section class="card pool-card hidden" id="poolCard">
+          <div class="pool-header">
+            <div>
+              <div class="eyebrow" id="poolEquationLabel">Pooled Google Drive Storage</div>
+              <div class="pool-title-row">
+                <h2 class="pool-big" id="poolTotalFree">0 GB Free</h2>
+                <span class="pool-sub" id="poolTotalBreakdown">of 0 GB total</span>
+              </div>
+            </div>
+            <div class="pool-stats-pills">
+              <div class="mini-stat">
+                <span class="mini-stat-label">Accounts</span>
+                <span class="mini-stat-val" id="statAccountCount">0</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Used</span>
+                <span class="mini-stat-val" id="statTotalUsed">0 GB</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Largest Free Slot</span>
+                <span class="mini-stat-val" id="statLargestFree">0 GB</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Files</span>
+                <span class="mini-stat-val" id="statTotalFiles">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stacked-bar" id="stackedBar" role="img" aria-label="Combined storage usage across linked accounts"></div>
+
+          <div class="accounts-grid" id="accountsGrid"></div>
+
+          <div class="demo-bar hidden" id="demoInfoBar">
+            <span>You are viewing <strong>Demo Sandbox</strong> accounts (virtual 15 GB quotas for instant testing). Uploaded files are stored locally.</span>
+            <div class="demo-bar-actions">
+              <button class="btn btn-secondary btn-xs" id="btnAddExtraDemo">+ Add 3rd 15 GB Account</button>
+              <button class="btn btn-ghost btn-xs" id="btnClearDemo">Clear Demo Accounts</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rebalance Suggestions Banner -->
+        <section class="rebalance-banner hidden" id="rebalanceBanner">
+          <div class="rebalance-text">
+            <strong>Balance Tip:</strong>
+            <span id="rebalanceMsg"></span>
+          </div>
+          <button class="btn btn-secondary btn-xs" id="btnApplyRebalance">Move to Balance</button>
+        </section>
+
+        <!-- Active Files View -->
+        <section id="filesView" class="hidden">
+          <!-- Upload Panel (collapsible or always compact) -->
+          <div class="card upload-card hidden" id="uploadPanel">
+            <div class="upload-card-head">
+              <h3>Upload File to Unified Pool</h3>
+              <button class="icon-btn" id="btnCloseUpload" aria-label="Close upload panel">✕</button>
+            </div>
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="fileInput" hidden />
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <div class="dropzone-text" id="dropzoneLabel">Drop a file here, or <strong>click to browse</strong></div>
+              <div class="dropzone-sub">Auto-routed to the Gmail Drive with free space — or split across accounts</div>
+            </div>
+            <div class="upload-options">
+              <label class="field">
+                <span>Routing Rule</span>
+                <select id="uploadStrategy">
+                  <option value="">Default (Most Free Space)</option>
+                  <option value="most_free">Most Free Space</option>
+                  <option value="fill_first">Fill First (Sequential)</option>
+                  <option value="balanced">Balanced (Lowest % Used)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Destination Account</span>
+                <select id="uploadTargetAccount">
+                  <option value="auto">Auto-select best Gmail</option>
+                </select>
+              </label>
+              <label class="checkbox-field">
+                <input type="checkbox" id="uploadAllowSplit" checked />
+                <span>Auto-split if larger than 1 account</span>
+              </label>
+              <label class="checkbox-field">
+                <input type="checkbox" id="uploadForceSplit" />
+                <span>Force split across accounts (test)</span>
+              </label>
+            </div>
+            <div class="route-preview hidden" id="routePreview"></div>
+            <div class="upload-progress hidden" id="uploadProgressWrap">
+              <div class="upload-progress-bar"><div class="upload-progress-fill" id="uploadProgressFill"></div></div>
+              <div class="upload-progress-label" id="uploadProgressLabel">Uploading...</div>
+            </div>
+            <div class="upload-actions">
+              <button class="btn btn-primary" id="btnStartUpload" disabled>Upload Now</button>
+              <span class="hint-text" id="selectedFileInfo">No file selected</span>
+            </div>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <h3 id="viewTitle">All Pooled Files</h3>
+              <span class="filter-chip hidden" id="activeAccountChip">
+                <span class="dot" id="activeAccountChipDot"></span>
+                <span id="activeAccountChipText"></span>
+                <button id="btnClearAccountFilter" title="Show all accounts">✕</button>
+              </span>
+              <span class="toolbar-meta" id="filesSummaryMeta">0 files</span>
+            </div>
+            <div class="toolbar-right">
+              <select id="sortSelect" class="select-sm" aria-label="Sort files">
+                <option value="modified:desc">Latest Modified</option>
+                <option value="name:asc">Name (A → Z)</option>
+                <option value="name:desc">Name (Z → A)</option>
+                <option value="size:desc">Size (Largest)</option>
+                <option value="size:asc">Size (Smallest)</option>
+                <option value="account:asc">Account</option>
+              </select>
+              <div class="view-toggle" role="group" aria-label="View mode">
+                <button class="vt-btn active" id="btnViewList" title="List view">☰</button>
+                <button class="vt-btn" id="btnViewGrid" title="Grid view">⊞</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="filesContainer" class="files-list"></div>
+        </section>
+
+        <!-- Activity Log View -->
+        <section id="activityView" class="card hidden">
+          <div class="toolbar">
+            <h3>Activity Log</h3>
+            <button class="btn btn-ghost btn-xs" id="btnRefreshActivity">Refresh</button>
+          </div>
+          <div id="activityList" class="activity-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Connect Gmail Modal -->
+  <div class="modal-backdrop hidden" id="connectModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Connect Gmail Drive Account</h3>
+        <button class="icon-btn" data-close="connectModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="connect-notice hidden" id="oauthNotReadyNotice">
+          <strong>One-time setup needed:</strong> Add your Google Cloud OAuth Client ID &amp; Secret to connect live Gmail accounts.
+          <button class="btn btn-secondary btn-xs" id="btnJumpToOAuthSetup">Open Setup Guide</button>
+        </div>
+
+        <form id="connectGoogleForm">
+          <div class="form-row">
+            <label class="field">
+              <span>Account Nickname (optional)</span>
+              <input type="text" id="connectNickname" placeholder="e.g., Work Gmail, Backup 2" maxlength="60" />
+            </label>
+            <label class="field field-color">
+              <span>Color Tag</span>
+              <input type="color" id="connectColor" value="#4F46E5" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            Continue with Google OAuth (Adds Real 15 GB+ Drive)
+          </button>
+          <p class="hint-text mt-xs">Google will prompt you to choose which Gmail ID to link. Repeat for each Gmail account.</p>
+        </form>
+
+        <div class="divider"><span>OR TEST LOCALLY</span></div>
+
+        <form id="connectDemoForm" class="demo-add-box">
+          <div class="demo-add-title">Add Virtual 15 GB Demo Account</div>
+          <div class="form-row">
+            <label class="field">
+              <span>Fake Email</span>
+              <input type="email" id="demoEmail" placeholder="extra.drive@gmail.com" />
+            </label>
+            <label class="field field-sm">
+              <span>Quota (GB)</span>
+              <input type="number" id="demoQuotaGb" value="15" min="1" max="2000" step="1" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-secondary btn-block">+ Add Demo Account to Pool</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & OAuth Setup Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h3>OAuth Setup &amp; Pooling Rules</h3>
+        <button class="icon-btn" data-close="settingsModal">✕</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="oauthTab">Google OAuth Setup</button>
+        <button class="tab" data-tab="routingTab">Auto-Routing &amp; Split Rules</button>
+      </div>
+      <div class="modal-body">
+        <div id="oauthTab" class="tab-panel">
+          <div class="setup-steps">
+            <div class="setup-steps-title">Quick 2-minute Google Cloud Setup (Free)</div>
+            <ol>
+              <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> → create a project and enable <strong>Google Drive API</strong>.</li>
+              <li>Go to <strong>OAuth consent screen</strong> → pick External → add your Gmail IDs under <em>Test users</em>.</li>
+              <li>Go to <strong>Credentials → Create Credentials → OAuth client ID</strong> → choose <strong>Web application</strong>.</li>
+              <li>
+                Add this exact <strong>Authorized redirect URI</strong>:
+                <div class="copy-uri-row">
+                  <code id="oauthRedirectUri">http://127.0.0.1:8095/api/oauth/callback</code>
+                  <button type="button" class="btn btn-secondary btn-xs" id="btnCopyRedirect">Copy</button>
+                </div>
+              </li>
+              <li>Download <code>client_secret.json</code> (import below) or paste your Client ID &amp; Client Secret.</li>
+            </ol>
+          </div>
+
+          <div class="import-json-row">
+            <label class="btn btn-secondary btn-sm file-btn">
+              Import client_secret.json
+              <input type="file" id="importJsonFile" accept=".json,application/json" hidden />
+            </label>
+            <span class="hint-text" id="oauthConfigStatus">Not configured yet</span>
+          </div>
+
+          <form id="oauthSettingsForm" class="mt-sm">
+            <label class="field">
+              <span>Google OAuth Client ID</span>
+              <input type="text" id="settingClientId" placeholder="123456789-xxxx.apps.googleusercontent.com" />
+            </label>
+            <label class="field mt-sm">
+              <span>Google OAuth Client Secret</span>
+              <input type="password" id="settingClientSecret" placeholder="Leave blank to keep existing secret" />
+            </label>
+            <div class="modal-footer-inline">
+              <button type="submit" class="btn btn-primary">Save OAuth Credentials</button>
+            </div>
+          </form>
+
+          <div class="tos-note">
+            <strong>Good to know:</strong> Google does not natively merge separate Gmail accounts' 15 GB quotas.
+            DrivePool links each account via the official Drive API v3 and keeps your tokens inside this server's private <code>drive_pool/data/</code> folder.
+            Please follow Google's Terms of Service for each account.
+          </div>
+        </div>
+
+        <div id="routingTab" class="tab-panel hidden">
+          <form id="routingSettingsForm">
+            <label class="field">
+              <span>Default Auto-Routing Strategy</span>
+              <select id="settingStrategy">
+                <option value="most_free">Most Free Space (Recommended)</option>
+                <option value="fill_first">Fill First (Sequential rollover)</option>
+                <option value="balanced">Balanced (Lowest % used)</option>
+              </select>
+            </label>
+            <div class="form-row mt-sm">
+              <label class="field">
+                <span>Reserve Free Buffer per Account (MB)</span>
+                <input type="number" id="settingReserveMb" min="0" max="10240" step="50" value="500" />
+                <small>Avoids completely filling one Gmail ID so email still works.</small>
+              </label>
+              <label class="field">
+                <span>Max Split Chunk Size (MB)</span>
+                <input type="number" id="settingChunkMb" min="1" max="2048" step="16" value="256" />
+                <small>Part size used when splitting a huge file across Drives.</small>
+              </label>
+            </div>
+            <label class="checkbox-field mt-sm">
+              <input type="checkbox" id="settingAutoSplit" checked />
+              <span>Automatically split files that don't fit inside any single account</span>
+            </label>
+            <div class="modal-footer-inline">
+              <button type="submit" class="btn btn-primary">Save Routing Rules</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Move File Between Accounts Modal -->
+  <div class="modal-backdrop hidden" id="moveModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Move File to Another Gmail Account</h3>
+        <button class="icon-btn" data-close="moveModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint-text mb-sm">Moving <strong id="moveFileName"></strong> (<span id="moveFileSize"></span>)</p>
+        <form id="moveForm">
+          <input type="hidden" id="moveFileKey" />
+          <label class="field">
+            <span>Destination Gmail Drive</span>
+            <select id="moveTargetSelect"></select>
+          </label>
+          <div class="modal-footer-inline">
+            <button type="button" class="btn btn-ghost" data-close="moveModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="btnConfirmMove">Move File</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename File Modal -->
+  <div class="modal-backdrop hidden" id="renameModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Rename File</h3>
+        <button class="icon-btn" data-close="renameModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="renameForm">
+          <input type="hidden" id="renameFileKey" />
+          <label class="field">
+            <span>New File Name</span>
+            <input type="text" id="renameInput" required />
+          </label>
+          <div class="modal-footer-inline">
+            <button type="button" class="btn btn-ghost" data-close="renameModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Name</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Standalone Render.com Blueprint for DrivePool
+# NOTE: The root render.yaml deploys squarefeet-crm separately.
+# You can deploy DrivePool as its own Web Service on Render using the settings below.
+services:
+  - type: web
+    name: vastspace
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: ""
+    startCommand: "python -u -m drive_pool.app --no-browser"
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DRIVE_POOL_PASSWORD
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: PUBLIC_BASE_URL
+        value: https://vastspace.onrender.com
